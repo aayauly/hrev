@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRev Insights – The Human Revolution</title>
+    <meta name="description" content="HR Evolution news article page with sidebar and related news." />
+    <!-- CODIA_PUBLISH_META_START -->
+    <!-- CODIA_PUBLISH_META_END -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #fff;
+        color: #222;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      a { text-decoration: none; color: inherit; }
+
+      /* ── Navbar ── */
+      .navbar {
+        border-bottom: 1px solid #e5e7eb;
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .navbar-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo-box {
+        display: inline-flex;
+        flex-direction: column;
+        line-height: 1;
+        border: 2px solid #1a3a8f;
+        padding: 4px 8px;
+      }
+      .logo-hr   { font-size: 22px; font-weight: 900; color: #1a3a8f; letter-spacing: -1px; }
+      .logo-sub  { font-size: 9px;  color: #1a3a8f; letter-spacing: 1px; text-transform: uppercase; margin-top: -2px; }
+      .logo-btm  { font-size: 8px;  color: #1a3a8f; font-weight: 600; letter-spacing: 0.5px; margin-top: 2px; text-transform: uppercase; }
+
+      .nav-links { display: flex; align-items: center; gap: 32px; }
+      .nav-links a { font-size: 15px; color: #1a3a8f; font-weight: 500; transition: opacity .2s; }
+      .nav-links a:hover { opacity: .7; }
+      .nav-help {
+        border: 1.5px solid #1a3a8f;
+        padding: 6px 20px;
+        border-radius: 4px;
+        font-weight: 600;
+        color: #1a3a8f;
+        transition: background .2s, color .2s;
+      }
+      .nav-help:hover { background: #1a3a8f; color: #fff !important; opacity: 1 !important; }
+
+      /* ── Page body ── */
+      .page-body  { flex: 1; padding: 32px 0 48px; }
+      .container  { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+      .layout     { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: start; }
+
+      /* ── Article ── */
+      .breadcrumb { font-size: 12px; color: #6b7280; margin-bottom: 16px; display: flex; gap: 4px; align-items: center; }
+      .breadcrumb a { color: #6b7280; }
+      .breadcrumb a:hover { color: #1a3a8f; }
+      .breadcrumb .cur { color: #111; font-weight: 600; }
+
+      .article-title { font-size: 24px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 10px; }
+      .article-date  { font-size: 12px; color: #1a3a8f; margin-bottom: 4px; }
+      .article-by    { font-size: 13px; color: #374151; font-weight: 500; margin-bottom: 20px; }
+
+      .article-hero { width: 100%; border-radius: 4px; overflow: hidden; margin-bottom: 20px; background: #e5e7eb; }
+      .article-hero img { width: 100%; height: 300px; object-fit: cover; display: block; }
+
+      .article-body p { margin-bottom: 16px; color: #374151; font-size: 14px; line-height: 1.75; }
+
+      /* ── Sidebar ── */
+      .sidebar-heading { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 16px; }
+      .news-list { display: flex; flex-direction: column; gap: 0; }
+
+      .news-card { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
+      .news-card:first-child { padding-top: 0; }
+      .news-card:last-child  { border-bottom: none; }
+      .news-card img { width: 90px; height: 70px; object-fit: cover; border-radius: 3px; display: block; }
+      .news-card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .nc-title { font-size: 13px; font-weight: 700; color: #111; line-height: 1.35; }
+      .nc-excerpt {
+        font-size: 11.5px; color: #6b7280; line-height: 1.5;
+        overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      }
+      .nc-meta { font-size: 11px; color: #6b7280; display: flex; gap: 4px; margin-top: 2px; }
+
+      /* ── Footer ── */
+      .footer { background: #1a3a8f; padding: 28px 0; }
+      .footer-inner {
+        max-width: 1100px; margin: 0 auto; padding: 0 24px;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 24px; flex-wrap: wrap;
+      }
+      .footer-logo .logo-box { border-color: #fff; }
+      .footer-logo .logo-hr, .footer-logo .logo-sub, .footer-logo .logo-btm { color: #fff; }
+
+      .footer-center { text-align: center; flex: 1; }
+      .footer-copy { font-size: 13px; color: #fff; margin-bottom: 10px; }
+      .footer-nav { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+      .footer-nav a { font-size: 13px; color: #fff; font-weight: 500; transition: opacity .2s; }
+      .footer-nav a:hover { opacity: .75; }
+      .footer-sep { color: #93c5fd; font-size: 12px; padding: 0 4px; }
+
+      .footer-socials { display: flex; align-items: center; gap: 10px; }
+      .soc {
+        width: 40px; height: 40px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        transition: opacity .2s;
+      }
+      .soc:hover { opacity: .8; }
+      .soc-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+      .soc-fb { background: #1877f2; }
+      .soc-pt { background: #e60023; }
+
+      @media (max-width: 768px) {
+        .layout { grid-template-columns: 1fr; }
+        .nav-links { gap: 16px; }
+        .footer-inner { flex-direction: column; text-align: center; }
+        .footer-center { order: -1; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ════════════════ NAVBAR ════════════════ -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="#" class="logo-box">
+          <span class="logo-hr">HR</span>
+          <span class="logo-sub">evolution</span>
+          <span class="logo-btm">Human Revolution</span>
+        </a>
+        <nav class="nav-links">
+          <a href="products.html">Products</a>
+          <a href="insights.html">Insights</a>
+          <a href="contact.html">Contact us</a>
+          <a href="help.html" class="nav-help">Help</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ════════════════ MAIN ════════════════ -->
+    <main class="page-body">
+      <div class="container">
+        <div class="layout">
+
+          <!-- ── Article ── -->
+          <article>
+            <nav class="breadcrumb">
+              <a href="#">Home</a>
+              <span>&gt;</span>
+              <a href="#">Information</a>
+              <span>&gt;</span>
+              <span class="cur">News</span>
+            </nav>
+
+            <h1 class="article-title">
+              The Human Revolution: Understanding Inner Change vs. Societal Change
+            </h1>
+            <p class="article-date">6 Feb 2026, 8:00pm</p>
+            <p class="article-by">by Alex House</p>
+
+            <div class="article-hero">
+              <img
+                src="https://images.pexels.com/photos/10976183/pexels-photo-10976183.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                alt="Human Revolution concept illustration"
+              />
+            </div>
+
+            <div class="article-body">
+              <p>
+                Human Revolution, or HRev, refers to the foundational level of personal
+                transformation&mdash;changes that occur within an individual&rsquo;s mindset, values, and
+                awareness. This &ldquo;layer one&rdquo; of human growth is built on core principles such as self-reflection,
+                emotional intelligence, and responsibility. HRev offers unmatched depth and stability.
+                However, in times of stress or societal pressure, people often struggle with slow
+                personal progress and emotional overload.
+              </p>
+              <p>
+                Thinkers and psychologists worldwide are working to enhance HRev through methods like
+                mindfulness, education, and long-term mental training. Yet meaningful inner change
+                requires consistency and cooperation, and often takes years to fully develop. Because
+                of this, many individuals and communities turn to &ldquo;Layer Two&rdquo; (HREv) approaches as
+                short-term or complementary solutions.
+              </p>
+              <p>
+                HREv includes tools and environments that support faster, practical growth&mdash;such as
+                communication workshops, supportive communities, and structured activities that help
+                people apply inner changes in real life. These systems operate on top of HRev, enabling
+                quicker improvements by bypassing the need for deep introspection every time.
+              </p>
+              <p>
+                In HREv, interaction happens in &ldquo;growth channels&rdquo; between people&mdash;conversations,
+                teamwork, shared experiences. Only the beginning and final outcomes of these interactions
+                appear at the deeper HRev level. Participants can learn and evolve repeatedly within
+                these channels, reducing internal conflict and emotional &ldquo;bottlenecks.&rdquo;
+              </p>
+              <p>
+                Critics point out that HREv often relies on external guidance from coaches, mentors, or
+                institutions, which may pressure individuals to follow someone else&rsquo;s framework.
+                Additionally, rapid-change environments carry a risk: without internal stability, people
+                may experience emotional burnout or become dependent on external validation. Other forms
+                of HREv focus on &ldquo;group transformation rollups,&rdquo; where communities gather insights from
+                many individuals and present shared values or solutions. This collective approach allows
+                society to grow without needing every person to process each issue alone.
+              </p>
+              <p>
+                Supporters highlight the efficiency of such systems, but critics warn that concentrating
+                influence among a small number of leaders or facilitators can create imbalance or
+                over-centralization&mdash;where a few voices shape the growth of many.
+              </p>
+            </div>
+          </article>
+
+          <!-- ── Sidebar ── -->
+          <aside>
+            <h2 class="sidebar-heading">More News</h2>
+            <div class="news-list">
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/10976183/pexels-photo-10976183.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/5310563/pexels-photo-5310563.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/3183129/pexels-photo-3183129.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/8849284/pexels-photo-8849284.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/22757009/pexels-photo-22757009.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/9034992/pexels-photo-9034992.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/20433896/pexels-photo-20433896.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+              <div class="news-card">
+                <img src="https://images.pexels.com/photos/3183129/pexels-photo-3183129.jpeg?auto=compress&cs=tinysrgb&h=350&w=350" alt="news" />
+                <div class="news-card-body">
+                  <p class="nc-title">Human Revolution Gains Global Attention</p>
+                  <p class="nc-excerpt">Some nations call the movement "a necessary shift," while others say it is "an excessive reaction" and warn they "retain the right to respond..."</p>
+                  <p class="nc-meta"><span>Qwerty Baidrahman</span><span>- 6 Feb 2026</span></p>
+                </div>
+              </div>
+
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer class="footer">
+      <div class="footer-inner">
+
+        <div class="footer-logo">
+          <a href="#" class="logo-box">
+            <span class="logo-hr">HR</span>
+            <span class="logo-sub">evolution</span>
+            <span class="logo-btm">Human Revolution</span>
+          </a>
+        </div>
+
+        <div class="footer-center">
+          <p class="footer-copy">Copyright &copy; 2026 HREV. All rights reserved.</p>
+          <nav class="footer-nav">
+            <a href="#">About Us</a>
+            <span class="footer-sep">|</span>
+            <a href="#">Products</a>
+            <span class="footer-sep">|</span>
+            <a href="#">Insights</a>
+            <span class="footer-sep">|</span>
+            <a href="#">Contact Us</a>
+            <span class="footer-sep">|</span>
+            <a href="#">Mission</a>
+          </nav>
+        </div>
+
+        <div class="footer-socials">
+          <a href="#" class="soc soc-ig" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="soc soc-fb" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="soc soc-pt" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+              <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

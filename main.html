@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRev - Human Revolution HR evolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #1e2875;
+            --accent-blue: #4169E1;
+            --light-gray: #f5f5f7;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 40, 117, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #a8b4ff;
+        }
+
+        .help-btn {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .help-btn:hover {
+            background: var(--white);
+            color: var(--primary-navy);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(135deg, rgba(30, 40, 117, 0.85), rgba(65, 105, 225, 0.75)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23374566" width="1200" height="600"/><circle cx="200" cy="150" r="100" fill="%23ffffff" opacity="0.05"/><circle cx="800" cy="400" r="150" fill="%23ffffff" opacity="0.03"/><circle cx="1000" cy="200" r="80" fill="%23ffffff" opacity="0.04"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            margin-bottom: 2.5rem;
+            margin-top: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        .hero-avatars {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 3px solid white;
+            margin-left: -10px;
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        .avatar-count {
+            background: var(--primary-navy);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 3px solid white;
+            margin-left: -10px;
+        }
+
+        .hero-card h3 {
+            color: var(--primary-navy);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            margin-top: 0.5rem;
+            margin-left: 3rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .hero-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.3s ease;
+        }
+
+        .learn-more:hover {
+            gap: 1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--light-gray);
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1rem;
+            max-width: 450px;
+        }
+
+        .about-img {
+            background: linear-gradient(135deg, #d4d4d8, #e4e4e7);
+            border-radius: 12px;
+            height: 180px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .about-content h2 {
+            color: var(--primary-navy);
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content .highlight {
+            color: var(--primary-navy);
+            font-weight: 600;
+        }
+
+        /* Chat Button */
+        .chat-button {
+            position: fixed;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-blue);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(65, 105, 225, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .chat-button:hover {
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 15px 50px rgba(65, 105, 225, 0.5);
+        }
+
+        .chat-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: white;
+            padding: 6rem 5%;
+        }
+
+        .mission-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-section h2 {
+            color: var(--primary-navy);
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .mission-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            max-width: 900px;
+        }
+
+        .mission-item {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+        }
+
+        .mission-item .highlight {
+            color: var(--primary-navy);
+            font-weight: 700;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--primary-navy), transparent);
+        }
+
+        .stat-card:last-child::after {
+            display: none;
+        }
+
+        .stat-number {
+            color: var(--primary-navy);
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .stat-description {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Values Section */
+        .values-section {
+            background: var(--light-gray);
+            padding: 6rem 5%;
+        }
+
+        .values-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .values-content h2 {
+            color: var(--primary-navy);
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .values-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .values-text p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .explore-btn {
+            background: var(--primary-navy);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .explore-btn:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(30, 40, 117, 0.3);
+        }
+
+        .values-images {
+            position: relative;
+            height: 600px;
+        }
+
+        .value-image {
+            position: absolute;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .value-image.large {
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #4169E1, #1e2875);
+        }
+
+        .value-image.small-top {
+            width: 150px;
+            height: 150px;
+            top: 5%;
+            left: 10%;
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .value-image.small-bottom {
+            width: 180px;
+            height: 180px;
+            bottom: 5%;
+            left: 5%;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .value-image.accent-circle {
+            width: 120px;
+            height: 120px;
+            bottom: 15%;
+            right: 25%;
+            background: var(--accent-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1e2875, #2d3a8c);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 3fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 3rem;
+            justify-content: flex-end;
+        }
+
+        .footer-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .social-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .social-icon:hover svg {
+            fill: var(--primary-navy);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero h2 { font-size: 2.5rem; }
+            .about-container { grid-template-columns: 1fr; }
+            .values-container { grid-template-columns: 1fr; }
+            .values-images { height: 400px; }
+            .stats-section { grid-template-columns: 1fr; }
+            .stat-card::after { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            nav { gap: 1rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.8rem; }
+            .values-container { grid-template-columns: 1fr; }
+            .values-images { display: none; }
+            .footer-top { grid-template-columns: 1fr; }
+            .footer-nav { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">HRev</div>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="insights.html">Insights</a>
+            <a href="contact.html">Contact us</a>
+            <button class="help-btn"><a href="help.html">Help</a></button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Elevating Human Potential</div>
+            <h1>Human Revolution</h1>
+            <h2>HR evolution</h2>
+            <p class="hero-subtitle">Technology.Strategy. People.</p>
+            
+            <div class="hero-card">
+                <div class="hero-avatars">
+                    <div class="avatar"></div>
+                    <div class="avatar"></div>
+                    <div class="avatar"></div>
+                    <div class="avatar"></div>
+                    <div class="avatar-count">1k</div>
+                </div>
+                <h3>1,000+ HR Leaders Joined</h3>
+                <p>We help organizations transform the way they work with people by connecting HR technology, data, and strategy into a meaningful change.</p>
+                <a href="#learn-more" class="learn-more">
+                    Find out more →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Button -->
+    <button class="chat-button">
+        <svg class="chat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 10H8.01M12 10H12.01M16 10H16.01M9 16H5C3.89543 16 3 15.1046 3 14V6C3 4.89543 3.89543 4 5 4H19C20.1046 4 21 4.89543 21 6V14C21 15.1046 20.1046 16 19 16H14L9 21V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        How Can We Help You?
+    </button>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-images">
+                <div class="about-img"></div>
+                <div class="about-img"></div>
+                <div class="about-img"></div>
+                <div class="about-img"></div>
+            </div>
+            <div class="about-content">
+                <h2>About us</h2>
+                <p><span class="highlight">HRev is a community of young IT professionals created for those who want to better understand their skills and confidently build their careers.</span> We offer a convenient platform where anyone can take an assessment, see their level, and understand how to develop further.</p>
+                <p>Our approach is based on the international SFIA system, recognized in over 200 countries. Skills assessment helps users increase their market value, receive objective recommendations, and identify real opportunities for career advancement.</p>
+                <p>We create a space where honest analysis, transparency, and development help professionals move toward professional success.</p>
+                <a href="#learn-more" class="learn-more">Find out more →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="mission-container">
+            <h2>Our mission</h2>
+            <div class="mission-grid">
+                <p class="mission-item"><strong>Transforming the way organizations work with people.</strong></p>
+                <p class="mission-item">We help businesses unlock human potential by connecting HR technology, data, and strategy into a unified decision-making system.</p>
+                <p class="mission-item">We work where people, processes, and technology intersect—creating clarity, building trust, and helping organizations adapt to change.</p>
+                <p class="mission-item">Our goal is to create sustainable operating models where business growth and people development are mutually reinforcing, creating long-term, measurable impact.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-number">70%+</span>
+                    <p class="stat-description">We create tools that reveal strengths, demonstrate real skill levels, and give you confidence in your abilities.</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%+</span>
+                    <p class="stat-description">We make sure every user knows exactly what to develop and which steps will yield the greatest impact.</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">7000+</span>
+                    <p class="stat-description">We help you build your career, identify your strengths, increase your market value, and achieve new opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="values-container">
+            <div class="values-content">
+                <h2>Our Values</h2>
+                <div class="values-text">
+                    <p>Transparency helps every person understand their next strengths.</p>
+                    <p>We create simple, accessible tools that support daily growth and conscious progress.</p>
+                    <p>Using modern technology and smart analysis, we make personal development clearer, easier, and more effective.</p>
+                    <p>We ensure honest, objective assessment based on trusted standards.</p>
+                </div>
+                <button class="explore-btn">Explore more</button>
+            </div>
+            <div class="values-images">
+                <div class="value-image small-top"></div>
+                <div class="value-image large"></div>
+                <div class="value-image small-bottom"></div>
+                <div class="value-image accent-circle"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-logo">HRev</div>
+                </div>
+                <nav class="footer-nav">
+                    <a href="#about">About Us</a>
+                    <a href="#products">Products</a>
+                    <a href="#insights">Insights</a>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#mission">Mission</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">Copyright © 2026 HREV. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r="1.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 12.4087 22 14V21H18V14C18 13.4696 17.7893 12.9609 17.4142 12.5858C17.0391 12.2107 16.5304 12 16 12C15.4696 12 14.9609 12.2107 14.5858 12.5858C14.2107 12.9609 14 13.4696 14 14V21H10V14C10 12.4087 10.6321 10.8826 11.7574 9.75736C12.8826 8.63214 14.4087 8 16 8Z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.mission-item, .value-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
